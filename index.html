@@ -1,295 +1,4 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Diva Star | ديفا ستار</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        bgDark: '#0A0A0C',
-                        cardDark: '#16141C',
-                        royalPurple: '#6B21A8',
-                        purpleGlow: '#9333EA',
-                        gold: '#D4AF37',
-                        goldLight: '#F3E5AB',
-                    },
-                    fontFamily: {
-                        cairo: ['Cairo', 'sans-serif'],
-                        jakarta: ['Plus Jakarta Sans', 'sans-serif'],
-                    }
-                }
-            }
-        };
-    </script>
-    <style>
-        body {
-            background-color: #050507;
-            color: #FFFFFF;
-            font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
-            overflow-x: hidden;
-        }
-        .app-shell {
-            max-width: 430px;
-            min-height: 100vh;
-            margin: 0 auto;
-            background: #0A0A0C;
-            position: relative;
-            box-shadow: 0 0 60px rgba(107, 33, 168, 0.25);
-            display: flex;
-            flex-direction: column;
-        }
-        .gold-text {
-            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #997A15 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .gold-bg {
-            background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
-        }
-        .purple-gradient {
-            background: linear-gradient(135deg, #6B21A8 0%, #9333EA 100%);
-        }
-        .glass {
-            background: rgba(22, 20, 28, 0.9);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(212, 175, 55, 0.15);
-        }
-        .lyric-active {
-            color: #F3E5AB;
-            text-shadow: 0 0 18px rgba(212, 175, 55, 0.8);
-            transform: scale(1.06);
-            font-weight: 900;
-        }
-        .pulse-ring {
-            animation: pulse-ring 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
-        }
-        @keyframes pulse-ring {
-            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(147, 51, 234, 0.7); }
-            70% { transform: scale(1); box-shadow: 0 0 0 18px rgba(147, 51, 234, 0); }
-            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(147, 51, 234, 0); }
-        }
-        .tab-content { display: none; padding-bottom: 92px; }
-        .tab-content.active { display: block; animation: fadeIn 0.25s ease-in-out; }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-    </style>
-</head>
-<body>
-<div class="app-shell">
-    <header class="sticky top-0 z-40 glass px-4 py-3 flex items-center justify-between border-b border-white/10">
-        <div class="flex items-center gap-2">
-            <div class="w-9 h-9 rounded-full gold-bg flex items-center justify-center shadow-lg shadow-amber-500/20">
-                <i class="fa-solid fa-crown text-bgDark text-sm"></i>
-            </div>
-            <div>
-                <h1 class="text-lg font-black tracking-wide gold-text leading-none">DIVA STAR</h1>
-                <span id="header-subtitle" class="text-[10px] text-gray-400">منصة الكاريوكي والغناء</span>
-            </div>
-        </div>
-        <div class="flex items-center gap-2">
-            <button type="button" onclick="toggleLanguage()" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold text-goldLight border border-gold/30 transition">
-                <span id="lang-btn-text">EN</span>
-            </button>
-            <button type="button" onclick="switchTab('wallet')" class="flex items-center gap-1.5 bg-cardDark border border-gold/30 px-2.5 py-1 rounded-full text-xs">
-                <i class="fa-solid fa-coins text-gold"></i>
-                <span id="coins-balance" class="font-bold text-white">2,450</span>
-            </button>
-        </div>
-    </header>
-
-    <main class="flex-1 overflow-y-auto">
-        <!-- HOME TAB -->
-        <section id="tab-home" class="tab-content active p-4 space-y-5">
-            <div class="relative rounded-2xl overflow-hidden p-5 purple-gradient shadow-lg shadow-purple-900/40">
-                <div class="relative z-10 max-w-[78%]">
-                    <span class="inline-block bg-black/30 text-goldLight text-[10px] font-bold px-2.5 py-0.5 rounded-full mb-2">
-                        <i class="fa-solid fa-fire text-amber-400 ml-1"></i>
-                        <span data-ar="تحدي الأسبوع" data-en="Weekly Challenge">تحدي الأسبوع</span>
-                    </span>
-                    <h2 class="text-xl font-black text-white leading-snug" data-ar="صوت ديفا الذهبي 2026" data-en="Golden Diva Voice 2026">صوت ديفا الذهبي 2026</h2>
-                    <p class="text-xs text-purple-100 mt-1" data-ar="سجّل صوتك الآن وشارك في التحدي" data-en="Record your voice and join the challenge">سجّل صوتك الآن وشارك في التحدي</p>
-                    <button type="button" onclick="switchTab('studio')" class="mt-3 gold-bg text-bgDark font-bold text-xs px-4 py-2 rounded-full shadow-md">
-                        <i class="fa-solid fa-microphone ml-1"></i>
-                        <span data-ar="ابدأ الغناء" data-en="Sing Now">ابدأ الغناء</span>
-                    </button>
-                </div>
-                <i class="fa-solid fa-music text-white/10 text-8xl absolute -left-2 -bottom-4"></i>
-            </div>
-
-            <div class="grid grid-cols-4 gap-2 text-center">
-                <button type="button" onclick="switchTab('songs')" class="bg-cardDark p-3 rounded-xl border border-white/5 hover:border-gold/40">
-                    <i class="fa-solid fa-magnifying-glass text-gold text-lg mb-1"></i>
-                    <div class="text-[11px] font-bold" data-ar="الأغاني" data-en="Songs">الأغاني</div>
-                </button>
-                <button type="button" onclick="switchTab('studio')" class="bg-cardDark p-3 rounded-xl border border-white/5 hover:border-gold/40">
-                    <i class="fa-solid fa-microphone-lines text-purpleGlow text-lg mb-1"></i>
-                    <div class="text-[11px] font-bold" data-ar="استوديو" data-en="Studio">استوديو</div>
-                </button>
-                <button type="button" onclick="switchTab('live')" class="bg-cardDark p-3 rounded-xl border border-white/5 hover:border-gold/40">
-                    <i class="fa-solid fa-tower-broadcast text-pink-500 text-lg mb-1"></i>
-                    <div class="text-[11px] font-bold" data-ar="لايف" data-en="Live">لايف</div>
-                </button>
-                <button type="button" onclick="switchTab('wallet')" class="bg-cardDark p-3 rounded-xl border border-white/5 hover:border-gold/40">
-                    <i class="fa-solid fa-trophy text-amber-400 text-lg mb-1"></i>
-                    <div class="text-[11px] font-bold" data-ar="المحفظة" data-en="Wallet">المحفظة</div>
-                </button>
-            </div>
-
-            <div class="bg-cardDark rounded-2xl p-4 border border-white/5">
-                <div class="flex items-center justify-between mb-3">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-purpleGlow to-gold p-[2px]">
-                            <div class="w-full h-full rounded-full bg-cardDark flex items-center justify-center font-bold text-gold">س</div>
-                        </div>
-                        <div>
-                            <div class="flex items-center gap-1.5">
-                                <span class="font-bold text-sm">سارة المنصور</span>
-                                <span class="bg-gold/20 text-gold text-[9px] px-1.5 py-0.5 rounded font-bold">VIP</span>
-                            </div>
-                            <span class="text-[11px] text-gray-400">أغنية: أنت عمري</span>
-                        </div>
-                    </div>
-                    <button type="button" onclick="selectSongById('ent-omri')" class="text-[11px] bg-royalPurple/40 text-purple-200 border border-purpleGlow/50 px-3 py-1 rounded-full font-bold">
-                        <span data-ar="انضم دويتو" data-en="Join Duet">انضم دويتو</span>
-                    </button>
-                </div>
-                <div class="flex items-center justify-between pt-2 border-t border-white/5 text-gray-400 text-xs">
-                    <button type="button" onclick="likePost(this)" class="flex items-center gap-1.5 hover:text-pink-500">
-                        <i class="fa-regular fa-heart"></i> <span>1.2K</span>
-                    </button>
-                    <button type="button" onclick="sendGift()" class="flex items-center gap-1.5 text-gold font-bold">
-                        <i class="fa-solid fa-gift"></i> <span data-ar="هدية (50)" data-en="Gift (50)">هدية (50)</span>
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- SONGS LIBRARY & SEARCH TAB -->
-        <section id="tab-songs" class="tab-content p-4 space-y-4">
-            <div>
-                <h2 class="text-lg font-black text-white" data-ar="مكتبة الأغاني والبحث" data-en="Song Library & Search">مكتبة الأغاني والبحث</h2>
-                <p class="text-xs text-gray-400" data-ar="اختر أغنية لتظهر كلماتها في استوديو الكاريوكي" data-en="Pick a song to load its lyrics in the studio">اختر أغنية لتظهر كلماتها في استوديو الكاريوكي</p>
-            </div>
-            <div class="relative">
-                <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-3 text-gray-400 text-sm"></i>
-                <input id="song-search-input" type="text" oninput="renderSongsList(this.value)" placeholder="ابحث باسم الأغنية أو المطرب..." class="w-full bg-cardDark border border-gold/25 rounded-full py-2.5 pr-10 pl-4 text-xs text-white focus:outline-none focus:border-gold">
-            </div>
-            <div id="songs-list" class="space-y-2.5"></div>
-        </section>
-
-        <!-- KARAOKE STUDIO TAB -->
-        <section id="tab-studio" class="tab-content p-4 space-y-4">
-            <div class="flex items-center justify-between">
-                <div>
-                    <h2 class="text-lg font-black text-white" data-ar="استوديو الكاريوكي" data-en="Karaoke Studio">استوديو الكاريوكي</h2>
-                    <p id="studio-song-title" class="text-xs text-gold">الأغنية: ليالي ديفا</p>
-                </div>
-                <div class="flex items-center gap-2">
-                    <button type="button" onclick="switchTab('songs')" class="text-[11px] bg-white/10 text-white px-2.5 py-1 rounded-full border border-white/10">
-                        <i class="fa-solid fa-music ml-1"></i> تغيير
-                    </button>
-                    <span id="rec-badge" class="hidden items-center gap-1.5 bg-red-500/20 text-red-400 border border-red-500/40 px-2.5 py-1 rounded-full text-xs font-bold">
-                        <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span> REC
-                    </span>
-                </div>
-            </div>
-
-            <!-- Background Instrumental Upload & Control -->
-            <div class="bg-cardDark rounded-2xl p-4 border border-gold/25 space-y-3">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-gold flex items-center gap-1.5">
-                        <i class="fa-solid fa-compact-disc"></i>
-                        <span data-ar="الموسيقى الخلفية (Instrumental)" data-en="Background Music">الموسيقى الخلفية (Instrumental)</span>
-                    </span>
-                    <label class="cursor-pointer bg-royalPurple/50 hover:bg-royalPurple text-white text-[11px] font-bold px-3 py-1.5 rounded-full border border-purpleGlow/60 transition">
-                        <i class="fa-solid fa-upload ml-1"></i>
-                        <span data-ar="اختر ملف" data-en="Upload">اختر ملف</span>
-                        <input id="instrumental-input" type="file" accept="audio/*" class="hidden" onchange="loadInstrumental(event)">
-                    </label>
-                </div>
-                <div id="instrumental-info" class="text-[11px] text-gray-400 truncate">
-                    ارفع ملف MP3 أو سجّل بصوتك مباشرة
-                </div>
-                <audio id="instrumental-audio" class="w-full h-8 hidden" controls></audio>
-                <div id="instrumental-vol-wrap" class="hidden flex items-center gap-3 text-xs pt-1">
-                    <span class="text-gray-400 whitespace-nowrap"><i class="fa-solid fa-volume-high ml-1 text-gold"></i> الصوت</span>
-                    <input id="instrumental-vol" type="range" min="0" max="1" step="0.05" value="0.6" oninput="setInstrumentalVolume(this.value)" class="flex-1 accent-amber-400">
-                    <span id="instrumental-vol-label" class="text-gold font-bold w-8 text-left">60%</span>
-                </div>
-            </div>
-
-            <!-- Lyrics Display -->
-            <div class="rounded-2xl bg-gradient-to-b from-royalPurple/30 to-cardDark border border-gold/20 p-6 min-h-[200px] flex flex-col items-center justify-center text-center space-y-3 relative overflow-hidden">
-                <div class="w-full h-1 bg-white/10 rounded-full absolute top-0 left-0">
-                    <div id="song-progress" class="h-full gold-bg w-0 transition-all duration-300"></div>
-                </div>
-                <p id="lyric-0" class="text-sm text-gray-500 transition-all duration-300"></p>
-                <p id="lyric-1" class="text-lg text-white lyric-active transition-all duration-300"></p>
-                <p id="lyric-2" class="text-sm text-gray-500 transition-all duration-300"></p>
-                <p id="lyric-3" class="text-sm text-gray-500 transition-all duration-300"></p>
-            </div>
-
-            <!-- Vocal Effects -->
-            <div class="bg-cardDark rounded-2xl p-4 border border-white/5 space-y-3">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-gold"><i class="fa-solid fa-sliders ml-1"></i> المؤثرات الصوتية</span>
-                    <span id="active-effect-label" class="text-[10px] text-purple-300">استوديو</span>
-                </div>
-                <div class="grid grid-cols-4 gap-2 text-[11px] font-bold">
-                    <button type="button" onclick="selectEffect(this)" class="fx-btn bg-royalPurple text-white py-2 rounded-lg border border-purpleGlow">استوديو</button>
-                    <button type="button" onclick="selectEffect(this)" class="fx-btn bg-bgDark text-gray-300 py-2 rounded-lg border border-white/10">حفل حي</button>
-                    <button type="button" onclick="selectEffect(this)" class="fx-btn bg-bgDark text-gray-300 py-2 rounded-lg border border-white/10">صدى</button>
-                    <button type="button" onclick="selectEffect(this)" class="fx-btn bg-bgDark text-gray-300 py-2 rounded-lg border border-white/10">أوتوتيون</button>
-                </div>
-            </div>
-
-            <!-- Record Control -->
-            <div class="flex flex-col items-center pt-2">
-                <button id="record-btn" type="button" onclick="toggleRecording()" class="w-20 h-20 rounded-full purple-gradient border-4 border-gold flex items-center justify-center text-white text-2xl shadow-lg shadow-purple-700/50 transition hover:scale-105">
-                    <i id="record-icon" class="fa-solid fa-microphone"></i>
-                </button>
-                <span id="record-status" class="text-xs text-gray-300 mt-3 font-bold">اضغط لبدء التسجيل</span>
-                <span id="record-timer" class="text-xs text-gold font-bold mt-1 hidden">00:00</span>
-            </div>
-
-            <!-- Saved Recordings (IndexedDB Persistent) -->
-            <div id="recordings-container" class="bg-cardDark rounded-2xl p-4 border border-gold/20 space-y-3 hidden">
-                <div class="flex items-center justify-between">
-                    <h3 class="text-xs font-bold text-gold flex items-center gap-2">
-                        <i class="fa-solid fa-headphones"></i>
-                        <span>تسجيلاتك المحفوظة محلياً</span>
-                    </h3>
-                    <span class="text-[10px] text-gray-400">IndexedDB</span>
-                </div>
-                <div id="recordings-list" class="space-y-3"></div>
-            </div>
-        </section>
-
-        <!-- LIVE TAB -->
-        <section id="tab-live" class="tab-content p-4 space-y-4">
-            <h2 class="text-lg font-black text-white">غرف البث المباشر</h2>
-            <div class="grid grid-cols-2 gap-3">
-                <div onclick="showToast('تم الانضمام إلى غرفة: سهرة طرب')" class="bg-cardDark rounded-2xl overflow-hidden border border-gold/20 cursor-pointer p-4 space-y-2">
-                    <span class="inline-block bg-pink-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">LIVE</span>
-                    <h4 class="font-bold text-xs">سهرة طرب وموسيقى 🎵</h4>
-                    <p class="text-[10px] text-gray-400">المضيف: أحمد خالد</p>
-                </div>
-                <div onclick="showToast('تم الانضمام إلى غرفة: تحدي الدويتو')" class="bg-cardDark rounded-2xl overflow-hidden border border-white/10 cursor-pointer p-4 space-y-2">
-                    <span class="inline-block bg-pink-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">LIVE</span>
-                    <h4 class="font-bold text-xs">تحدي الدويتو الملكي 👑</h4>
-                    <p class="text-[10px] text-gray-400">المضيف: ريم علي</p>
-                </div>
-            </div>
-        </section>
-
+<!-- ... existing code ... -->
         <!-- WALLET TAB -->
         <section id="tab-wallet" class="tab-content p-4 space-y-4">
             <h2 class="text-lg font-black text-white">المحفظة وعضوية VIP</h2>
@@ -302,6 +11,48 @@
                 <div class="bg-cardDark p-4 rounded-2xl border border-purpleGlow/40">
                     <span class="text-xs text-gray-300">الماسات (Diamonds)</span>
                     <div class="text-2xl font-black text-purple-300 mt-1">890</div>
+                </div>
+            </div>
+            <!-- VIP Card -->
+            <div class="rounded-2xl p-5 bg-gradient-to-r from-[#2c1a00] via-[#4a2f00] to-[#2c1a00] border border-gold/60 relative overflow-hidden">
+                <i class="fa-solid fa-crown text-gold/20 text-7xl absolute -left-2 -bottom-2"></i>
+                <h3 class="font-black text-goldLight text-lg">Diva Star VIP</h3>
+                <p class="text-xs text-amber-100/80 mt-1">شارة ملكية مميزة ومؤثرات صوتية حصرية.</p>
+                <button type="button" onclick="activateVIP()" class="mt-3 gold-bg text-bgDark font-bold text-xs px-5 py-2 rounded-full">تفعيل VIP الآن</button>
+            </div>
+        </section>
+
+        <!-- PROFILE TAB -->
+        <section id="tab-profile" class="tab-content p-4 space-y-4">
+            <div class="bg-cardDark rounded-2xl p-5 border border-gold/20 text-center">
+                <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-tr from-gold via-purpleGlow to-gold p-[3px] mb-3">
+                    <div class="w-full h-full rounded-full bg-bgDark flex items-center justify-center text-2xl font-black gold-text">DS</div>
+                </div>
+                <h3 class="font-black text-lg flex items-center justify-center gap-1.5">
+                    <span id="profile-name">نجم ديفا</span>
+                    <span id="vip-badge" class="hidden bg-gold/20 text-gold text-[10px] px-1.5 py-0.5 rounded font-bold">VIP</span>
+                </h3>
+                <p class="text-xs text-gray-400 mt-0.5">ID: DS-884920 • المستوى 14</p>
+                <div class="grid grid-cols-3 gap-2 mt-4 pt-4 border-t border-white/10">
+                    <div>
+                        <div class="font-black text-base">1.4K</div>
+                        <div class="text-[10px] text-gray-400">متابعين</div>
+                    </div>
+                    <div>
+                        <div id="profile-rec-count" class="font-black text-base text-gold">0</div>
+                        <div class="text-[10px] text-gray-400">تسجيلاتك</div>
+                    </div>
+                    <div>
+                        <div class="font-black text-base text-purple-300">4.8K</div>
+                        <div class="text-[10px] text-gray-400">هدايا</div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-cardDark rounded-2xl p-4 border border-white/10 space-y-2">
+                <label class="text-xs font-bold text-gold">تعديل الاسم الشخصي</label>
+                <div class="flex gap-2">
+                    <input id="edit-name-input" type="text" placeholder="اكتب اسمك الجديد..." class="flex-1 bg-bgDark border border-white/15 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-gold">
+                    <button type="button" onclick="saveProfileName()" class="gold-bg text-bgDark font-bold text-xs px-4 py-2 rounded-lg">حفظ</button>
                 </div>
             </div>
         </section>
@@ -323,422 +74,51 @@
             <i class="fa-solid fa-tower-broadcast text-lg"></i>
             <span class="text-[10px] font-bold" data-ar="لايف" data-en="Live">لايف</span>
         </button>
-        <button type="button" onclick="switchTab('wallet')" class="nav-btn flex flex-col items-center gap-1 text-gray-400" data-tab="wallet">
-            <i class="fa-solid fa-wallet text-lg"></i>
-            <span class="text-[10px] font-bold" data-ar="المحفظة" data-en="Wallet">المحفظة</span>
+        <button type="button" onclick="switchTab('profile')" class="nav-btn flex flex-col items-center gap-1 text-gray-400" data-tab="profile">
+            <i class="fa-solid fa-user text-lg"></i>
+            <span class="text-[10px] font-bold" data-ar="حسابي" data-en="Profile">حسابي</span>
         </button>
     </nav>
-
-    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-cardDark border border-gold text-goldLight text-xs font-bold px-4 py-2 rounded-full shadow-2xl hidden"></div>
-</div>
-
-<script>
-    // ---- Song Library ----
-    const SONGS_LIBRARY = [
-        {
-            id: 'layali-diva',
-            title: 'ليالي ديفا',
-            artist: 'Diva Star Original',
-            genre: 'طرب عصري',
-            lyrics: [
-                'يا نجمة في سماء الفن تلمع',
-                'صوتك لحن يخلي الكون يسمع',
-                'غني معانا الليلة وأبدع',
-                'أنت النجم في ديفا ستار'
-            ]
-        },
-        {
-            id: 'ent-omri',
-            title: 'أنت عمري',
-            artist: 'أم كلثوم (كاريوكي)',
-            genre: 'كلاسيك',
-            lyrics: [
-                'رجعوني عينيك لأيامي اللي راحوا',
-                'علموني أندم على الماضي وجراحه',
-                'اللي شفته قبل ما تشوفك عينيا',
-                'عمر ضايع يحسبوه إزاي عليا'
-            ]
-        },
-        {
-            id: 'ya-lil',
-            title: 'يا ليل يا عين',
-            artist: 'نجوم الطرب',
-            genre: 'شرقي',
-            lyrics: [
-                'يا ليل يا عين والقلب حنين',
-                'نغني سوا وندوب الشوق',
-                'على وتر العود نعيش سنين',
-                'صوتك يا غالي يعلى لفوق'
-            ]
-        },
-        {
-            id: 'golden-night',
-            title: 'Golden Night',
-            artist: 'Diva Pop',
-            genre: 'Pop',
-            lyrics: [
-                'Shining bright under the purple light',
-                'Raise your voice and sing tonight',
-                'Every heartbeat matches the song',
-                'Here on stage where we belong'
-            ]
-        }
-    ];
-
-    let activeSong = SONGS_LIBRARY[0];
-
-    function renderSongsList(query = '') {
-        const list = document.getElementById('songs-list');
-        const q = query.trim().toLowerCase();
-        const filtered = SONGS_LIBRARY.filter(s =>
-            s.title.toLowerCase().includes(q) ||
-            s.artist.toLowerCase().includes(q) ||
-            s.genre.toLowerCase().includes(q)
-        );
-        list.innerHTML = '';
-        if (filtered.length === 0) {
-            list.innerHTML = '<p class="text-xs text-gray-400 text-center py-6">لا توجد أغاني مطابقة للبحث</p>';
-            return;
-        }
-        filtered.forEach(song => {
-            const card = document.createElement('div');
-            card.className = 'bg-cardDark rounded-2xl p-3.5 border border-white/10 flex items-center justify-between';
-            card.innerHTML = `
-                <div>
-                    <h4 class="font-bold text-sm text-white">${song.title}</h4>
-                    <p class="text-[11px] text-gray-400">${song.artist} • <span class="text-gold">${song.genre}</span></p>
-                </div>
-                <button type="button" class="gold-bg text-bgDark font-bold text-xs px-3.5 py-1.5 rounded-full">
-                    <i class="fa-solid fa-microphone ml-1"></i> غنِّ
-                </button>
-            `;
-            card.querySelector('button').onclick = () => selectSongById(song.id);
-            list.appendChild(card);
-        });
+<!-- ... existing code ... -->
+    // ---- Boot ----
+    function saveProfileName() {
+        const val = document.getElementById('edit-name-input').value.trim();
+        if (!val) return;
+        document.getElementById('profile-name').textContent = val;
+        localStorage.setItem('diva_profile_name', val);
+        document.getElementById('edit-name-input').value = '';
+        showToast('تم تحديث الاسم بنجاح ✅');
     }
 
-    function applySongToStudio(song) {
-        activeSong = song;
-        document.getElementById('studio-song-title').textContent = 'الأغنية: ' + song.title;
-        song.lyrics.forEach((line, idx) => {
-            const el = document.getElementById('lyric-' + idx);
-            if (el) el.textContent = line;
-        });
+    function activateVIP() {
+        document.getElementById('vip-badge').classList.remove('hidden');
+        localStorage.setItem('diva_vip', 'true');
+        showToast('مبروك! تم تفعيل عضوية VIP 👑');
     }
 
-    function selectSongById(id) {
-        const found = SONGS_LIBRARY.find(s => s.id === id);
-        if (!found) return;
-        applySongToStudio(found);
-        switchTab('studio');
-        showToast('تم تحميل أغنية: ' + found.title);
+    function updateRecCount() {
+        const countEl = document.getElementById('profile-rec-count');
+        const listEl = document.getElementById('recordings-list');
+        if (countEl && listEl) countEl.textContent = listEl.children.length;
     }
 
-    // ---- IndexedDB Persistent Storage ----
-    let db = null;
-    const DB_NAME = 'DivaStarDB';
-    const STORE_NAME = 'recordings';
+    const _origRenderSingle = renderSingleRecording;
+    renderSingleRecording = function(rec, prepend = true) {
+        _origRenderSingle(rec, prepend);
+        updateRecCount();
+    };
 
-    function initDB() {
-        const req = indexedDB.open(DB_NAME, 1);
-        req.onupgradeneeded = (e) => {
-            const database = e.target.result;
-            if (!database.objectStoreNames.contains(STORE_NAME)) {
-                database.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
-            }
-        };
-        req.onsuccess = (e) => {
-            db = e.target.result;
-            loadSavedRecordings();
-        };
-    }
+    const _origDeleteRec = deleteRecording;
+    deleteRecording = function(id, el) {
+        _origDeleteRec(id, el);
+        updateRecCount();
+    };
 
-    function saveRecordingToDB(recordObj) {
-        if (!db) {
-            renderSingleRecording(recordObj);
-            return;
-        }
-        const tx = db.transaction(STORE_NAME, 'readwrite');
-        const store = tx.objectStore(STORE_NAME);
-        const req = store.add(recordObj);
-        req.onsuccess = () => {
-            recordObj.id = req.result;
-            renderSingleRecording(recordObj);
-        };
-    }
+    // Restore profile settings
+    const savedName = localStorage.getItem('diva_profile_name');
+    if (savedName) document.getElementById('profile-name').textContent = savedName;
+    if (localStorage.getItem('diva_vip') === 'true') document.getElementById('vip-badge').classList.remove('hidden');
 
-    function loadSavedRecordings() {
-        if (!db) return;
-        const tx = db.transaction(STORE_NAME, 'readonly');
-        const store = tx.objectStore(STORE_NAME);
-        const req = store.getAll();
-        req.onsuccess = () => {
-            const items = req.result || [];
-            if (items.length > 0) {
-                document.getElementById('recordings-container').classList.remove('hidden');
-                const list = document.getElementById('recordings-list');
-                list.innerHTML = '';
-                items.reverse().forEach(item => renderSingleRecording(item, false));
-            }
-        };
-    }
-
-    function deleteRecording(id, el) {
-        if (db && id !== undefined) {
-            const tx = db.transaction(STORE_NAME, 'readwrite');
-            tx.objectStore(STORE_NAME).delete(id);
-        }
-        el.remove();
-        if (document.getElementById('recordings-list').children.length === 0) {
-            document.getElementById('recordings-container').classList.add('hidden');
-        }
-        showToast('تم حذف التسجيل');
-    }
-
-    function renderSingleRecording(rec, prepend = true) {
-        const container = document.getElementById('recordings-container');
-        const list = document.getElementById('recordings-list');
-        container.classList.remove('hidden');
-
-        const url = URL.createObjectURL(rec.blob);
-        const item = document.createElement('div');
-        item.className = 'bg-bgDark rounded-xl p-3 border border-white/10 space-y-2';
-
-        const header = document.createElement('div');
-        header.className = 'flex items-center justify-between text-xs';
-        header.innerHTML = `<span class="font-bold text-white truncate max-w-[70%]">${rec.songTitle} (${rec.effect})</span><span class="text-gold">${rec.duration}</span>`;
-
-        const audio = document.createElement('audio');
-        audio.controls = true;
-        audio.src = url;
-        audio.className = 'w-full h-8';
-
-        const actions = document.createElement('div');
-        actions.className = 'flex items-center justify-between';
-
-        const delBtn = document.createElement('button');
-        delBtn.type = 'button';
-        delBtn.className = 'text-[11px] font-bold text-red-400 hover:text-red-300';
-        delBtn.innerHTML = '<i class="fa-solid fa-trash ml-1"></i> حذف';
-        delBtn.onclick = () => deleteRecording(rec.id, item);
-
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = `diva-star-${Date.now()}.webm`;
-        link.className = 'text-[11px] font-bold text-purpleGlow hover:text-gold transition';
-        link.innerHTML = '<i class="fa-solid fa-download ml-1"></i> تحميل';
-
-        actions.appendChild(delBtn);
-        actions.appendChild(link);
-        item.appendChild(header);
-        item.appendChild(audio);
-        item.appendChild(actions);
-
-        if (prepend) list.prepend(item);
-        else list.appendChild(item);
-    }
-
-    // ---- Instrumental & Audio ----
-    let coins = 2450;
-    let currentEffect = 'استوديو';
-    let isRecording = false;
-    let lyricInterval = null;
-    let timerInterval = null;
-    let secondsElapsed = 0;
-    let currentLyric = 1;
-    let progress = 0;
-    let mediaRecorder = null;
-    let audioChunks = [];
-    let activeStream = null;
-    let instrumentalUrl = null;
-
-    function loadInstrumental(event) {
-        const file = event.target.files[0];
-        if (!file) return;
-        if (instrumentalUrl) URL.revokeObjectURL(instrumentalUrl);
-        instrumentalUrl = URL.createObjectURL(file);
-
-        const audioEl = document.getElementById('instrumental-audio');
-        audioEl.src = instrumentalUrl;
-        audioEl.volume = parseFloat(document.getElementById('instrumental-vol').value);
-        audioEl.classList.remove('hidden');
-
-        document.getElementById('instrumental-vol-wrap').classList.remove('hidden');
-        document.getElementById('instrumental-info').textContent = 'الملف المحمّل: ' + file.name;
-        showToast('تم تحميل الموسيقى الخلفية 🎵');
-    }
-
-    function setInstrumentalVolume(val) {
-        const audioEl = document.getElementById('instrumental-audio');
-        audioEl.volume = parseFloat(val);
-        document.getElementById('instrumental-vol-label').textContent = Math.round(val * 100) + '%';
-    }
-
-    function updateCoinsUI() {
-        const formatted = coins.toLocaleString('en-US');
-        document.getElementById('coins-balance').textContent = formatted;
-        document.getElementById('wallet-coins').textContent = formatted;
-    }
-
-    function addCoins(amount) {
-        coins += amount;
-        updateCoinsUI();
-        showToast('تمت إضافة ' + amount + ' عملة ✅');
-    }
-
-    function sendGift() {
-        if (coins < 50) { showToast('رصيد العملات غير كافٍ'); return; }
-        coins -= 50;
-        updateCoinsUI();
-        showToast('تم إرسال هدية 💎');
-    }
-
-    function switchTab(tabId) {
-        document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-        document.getElementById('tab-' + tabId).classList.add('active');
-        document.querySelectorAll('.nav-btn').forEach(btn => {
-            const active = btn.dataset.tab === tabId;
-            btn.classList.toggle('text-gold', active);
-            btn.classList.toggle('text-gray-400', !active);
-        });
-    }
-
-    function showToast(msg) {
-        const toast = document.getElementById('toast');
-        toast.textContent = msg;
-        toast.classList.remove('hidden');
-        clearTimeout(window.__toastTimer);
-        window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
-    }
-
-    function likePost(btn) {
-        const icon = btn.querySelector('i');
-        const span = btn.querySelector('span');
-        const liked = icon.classList.toggle('fa-solid');
-        icon.classList.toggle('fa-regular', !liked);
-        icon.classList.toggle('text-pink-500', liked);
-        span.textContent = liked ? '1.2K+' : '1.2K';
-    }
-
-    function selectEffect(btn) {
-        document.querySelectorAll('.fx-btn').forEach(b => {
-            b.className = 'fx-btn bg-bgDark text-gray-300 py-2 rounded-lg border border-white/10';
-        });
-        btn.className = 'fx-btn bg-royalPurple text-white py-2 rounded-lg border border-purpleGlow';
-        currentEffect = btn.textContent.trim();
-        document.getElementById('active-effect-label').textContent = currentEffect;
-        showToast('تم تفعيل مؤثر: ' + currentEffect);
-    }
-
-    function formatTime(sec) {
-        const m = String(Math.floor(sec / 60)).padStart(2, '0');
-        const s = String(sec % 60).padStart(2, '0');
-        return `${m}:${s}`;
-    }
-
-    async function toggleRecording() {
-        const btn = document.getElementById('record-btn');
-        const icon = document.getElementById('record-icon');
-        const status = document.getElementById('record-status');
-        const badge = document.getElementById('rec-badge');
-        const progBar = document.getElementById('song-progress');
-        const timerEl = document.getElementById('record-timer');
-        const bgAudio = document.getElementById('instrumental-audio');
-
-        if (!isRecording) {
-            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-                showToast('المتصفح لا يدعم تسجيل الصوت المباشر');
-                return;
-            }
-            try {
-                activeStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-                mediaRecorder = new MediaRecorder(activeStream);
-                audioChunks = [];
-
-                mediaRecorder.ondataavailable = (event) => {
-                    if (event.data && event.data.size > 0) audioChunks.push(event.data);
-                };
-
-                mediaRecorder.onstop = () => {
-                    const mimeType = mediaRecorder.mimeType || 'audio/webm';
-                    const audioBlob = new Blob(audioChunks, { type: mimeType });
-                    saveRecordingToDB({
-                        songTitle: activeSong.title,
-                        effect: currentEffect,
-                        duration: formatTime(secondsElapsed),
-                        blob: audioBlob,
-                        createdAt: Date.now()
-                    });
-                    if (activeStream) {
-                        activeStream.getTracks().forEach(track => track.stop());
-                        activeStream = null;
-                    }
-                };
-
-                mediaRecorder.start();
-                if (instrumentalUrl) {
-                    bgAudio.currentTime = 0;
-                    bgAudio.play().catch(() => {});
-                }
-
-                isRecording = true;
-                secondsElapsed = 0;
-                progress = 0;
-
-                btn.classList.add('pulse-ring');
-                icon.className = 'fa-solid fa-stop';
-                status.textContent = 'جاري التسجيل... اضغط للإيقاف';
-                badge.classList.remove('hidden');
-                badge.classList.add('flex');
-                timerEl.classList.remove('hidden');
-                timerEl.textContent = '00:00';
-
-                timerInterval = setInterval(() => {
-                    secondsElapsed++;
-                    timerEl.textContent = formatTime(secondsElapsed);
-                }, 1000);
-
-                lyricInterval = setInterval(() => {
-                    progress = (progress + 10) % 100;
-                    progBar.style.width = progress + '%';
-                    document.querySelectorAll('[id^="lyric-"]').forEach(el => {
-                        el.className = 'text-sm text-gray-500 transition-all duration-300';
-                    });
-                    const activeEl = document.getElementById('lyric-' + currentLyric);
-                    if (activeEl) activeEl.className = 'text-lg text-white lyric-active transition-all duration-300';
-                    currentLyric = (currentLyric + 1) % 4;
-                }, 1800);
-            } catch (err) {
-                showToast('يرجى السماح بالوصول إلى المايكروفون 🎤');
-            }
-        } else {
-            isRecording = false;
-            if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
-            if (instrumentalUrl) bgAudio.pause();
-            btn.classList.remove('pulse-ring');
-            icon.className = 'fa-solid fa-microphone';
-            status.textContent = 'تم حفظ التسجيل محلياً! اسمعه بالأسفل';
-            badge.classList.add('hidden');
-            badge.classList.remove('flex');
-            clearInterval(lyricInterval);
-            clearInterval(timerInterval);
-            showToast('تم حفظ تسجيلك الصوتي ✅');
-        }
-    }
-
-    let currentLang = 'ar';
-    function toggleLanguage() {
-        currentLang = currentLang === 'ar' ? 'en' : 'ar';
-        document.documentElement.lang = currentLang;
-        document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
-        document.getElementById('lang-btn-text').textContent = currentLang === 'ar' ? 'EN' : 'عربي';
-        document.getElementById('header-subtitle').textContent = currentLang === 'ar' ? 'منصة الكاريوكي والغناء' : 'Social Karaoke Platform';
-        document.querySelectorAll('[data-ar]').forEach(el => {
-            el.textContent = el.getAttribute('data-' + currentLang);
-        });
-    }
-
-    // Boot
     applySongToStudio(SONGS_LIBRARY[0]);
     renderSongsList();
     initDB();
