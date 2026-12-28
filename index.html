@@ -175,14 +175,38 @@
             <div class="flex items-center justify-between">
                 <div>
                     <h2 class="text-lg font-black text-white" data-ar="استوديو الكاريوكي" data-en="Karaoke Studio">استوديو الكاريوكي</h2>
-                    <p class="text-xs text-gray-400">تسجيل صوتي حقيقي من مايكروفون الهاتف</p>
+                    <p class="text-xs text-gray-400">ارفع موسيقى خلفية وغنِّ مع تسجيل صوتك</p>
                 </div>
                 <span id="rec-badge" class="hidden items-center gap-1.5 bg-red-500/20 text-red-400 border border-red-500/40 px-2.5 py-1 rounded-full text-xs font-bold">
                     <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span> REC
                 </span>
             </div>
 
-            <div class="rounded-2xl bg-gradient-to-b from-royalPurple/30 to-cardDark border border-gold/20 p-6 min-h-[210px] flex flex-col items-center justify-center text-center space-y-3 relative overflow-hidden">
+            <!-- Background Instrumental Upload & Control -->
+            <div class="bg-cardDark rounded-2xl p-4 border border-gold/25 space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-gold flex items-center gap-1.5">
+                        <i class="fa-solid fa-compact-disc"></i>
+                        <span data-ar="الموسيقى الخلفية (Instrumental)" data-en="Background Music">الموسيقى الخلفية (Instrumental)</span>
+                    </span>
+                    <label class="cursor-pointer bg-royalPurple/50 hover:bg-royalPurple text-white text-[11px] font-bold px-3 py-1.5 rounded-full border border-purpleGlow/60 transition">
+                        <i class="fa-solid fa-upload ml-1"></i>
+                        <span data-ar="اختر ملف" data-en="Upload">اختر ملف</span>
+                        <input id="instrumental-input" type="file" accept="audio/*" class="hidden" onchange="loadInstrumental(event)">
+                    </label>
+                </div>
+                <div id="instrumental-info" class="text-[11px] text-gray-400 truncate">
+                    لم يتم اختيار ملف موسيقى بعد (يمكنك التسجيل بدون موسيقى أو رفع MP3)
+                </div>
+                <audio id="instrumental-audio" class="w-full h-8 hidden" controls></audio>
+                <div id="instrumental-vol-wrap" class="hidden flex items-center gap-3 text-xs pt-1">
+                    <span class="text-gray-400 whitespace-nowrap"><i class="fa-solid fa-volume-high ml-1 text-gold"></i> الصوت</span>
+                    <input id="instrumental-vol" type="range" min="0" max="1" step="0.05" value="0.6" oninput="setInstrumentalVolume(this.value)" class="flex-1 accent-amber-400">
+                    <span id="instrumental-vol-label" class="text-gold font-bold w-8 text-left">60%</span>
+                </div>
+            </div>
+
+            <div class="rounded-2xl bg-gradient-to-b from-royalPurple/30 to-cardDark border border-gold/20 p-6 min-h-[200px] flex flex-col items-center justify-center text-center space-y-3 relative overflow-hidden">
                 <div class="w-full h-1 bg-white/10 rounded-full absolute top-0 left-0">
                     <div id="song-progress" class="h-full gold-bg w-0 transition-all duration-300"></div>
                 </div>
@@ -302,6 +326,29 @@
     let audioChunks = [];
     let activeStream = null;
     let recordingsCount = 0;
+    let instrumentalUrl = null;
+
+    function loadInstrumental(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        if (instrumentalUrl) URL.revokeObjectURL(instrumentalUrl);
+        instrumentalUrl = URL.createObjectURL(file);
+
+        const audioEl = document.getElementById('instrumental-audio');
+        audioEl.src = instrumentalUrl;
+        audioEl.volume = parseFloat(document.getElementById('instrumental-vol').value);
+        audioEl.classList.remove('hidden');
+
+        document.getElementById('instrumental-vol-wrap').classList.remove('hidden');
+        document.getElementById('instrumental-info').textContent = 'الملف المحمّل: ' + file.name;
+        showToast('تم تحميل الموسيقى الخلفية 🎵');
+    }
+
+    function setInstrumentalVolume(val) {
+        const audioEl = document.getElementById('instrumental-audio');
+        audioEl.volume = parseFloat(val);
+        document.getElementById('instrumental-vol-label').textContent = Math.round(val * 100) + '%';
+    }
 
     function updateCoinsUI() {
         const formatted = coins.toLocaleString('en-US');
@@ -375,6 +422,7 @@
         const badge = document.getElementById('rec-badge');
         const progBar = document.getElementById('song-progress');
         const timerEl = document.getElementById('record-timer');
+        const bgAudio = document.getElementById('instrumental-audio');
 
         if (!isRecording) {
             if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
@@ -402,6 +450,11 @@
                 };
 
                 mediaRecorder.start();
+                if (instrumentalUrl) {
+                    bgAudio.currentTime = 0;
+                    bgAudio.play().catch(() => {});
+                }
+
                 isRecording = true;
                 secondsElapsed = 0;
                 progress = 0;
@@ -436,6 +489,9 @@
             isRecording = false;
             if (mediaRecorder && mediaRecorder.state !== 'inactive') {
                 mediaRecorder.stop();
+            }
+            if (instrumentalUrl) {
+                bgAudio.pause();
             }
             btn.classList.remove('pulse-ring');
             icon.className = 'fa-solid fa-microphone';
